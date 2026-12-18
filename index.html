@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 人臉情緒識別系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">◈</span><span>EMOTION<span class="brand-muted">.AI</span></span></a>
+    <div class="top-status"><span class="status-dot"></span><span id="systemStatus">SYSTEM READY</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> COMPUTER VISION / REAL-TIME ANALYTICS</div>
+      <h1>人臉情緒<span>識別系統</span></h1>
+      <p class="subtitle">透過 AI 分析臉部表情，即時呈現四種情緒狀態。</p>
+    </section>
+
+    <section class="dashboard">
+      <div class="panel camera-panel">
+        <div class="panel-heading">
+          <div><div class="panel-kicker">LIVE INPUT</div><h2>即時影像</h2></div>
+          <span class="live-pill"><i></i> LIVE</span>
+        </div>
+        <div class="video-wrap" id="videoWrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="overlay"></canvas>
+          <div class="camera-placeholder" id="placeholder">
+            <div class="camera-symbol">⌁</div>
+            <strong>準備開始人臉辨識</strong>
+            <span>啟動攝影機後，請將臉部置於畫面中央</span>
+          </div>
+          <div class="video-corner top-left"></div><div class="video-corner top-right"></div>
+          <div class="video-corner bottom-left"></div><div class="video-corner bottom-right"></div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="camera-actions">
+          <button class="btn btn-primary" id="startBtn"><span>▶</span> 開始辨識</button>
+          <button class="btn btn-secondary" id="stopBtn" disabled>■ 停止</button>
+        </div>
+        <p class="privacy-note">◉ 影像僅傳送至此網站伺服器進行即時分析，不會自動保存影像。</p>
+        <div class="current-result">
+          <div><span class="panel-kicker">CURRENT EMOTION</span><div class="current-label" id="currentEmotion">尚未開始</div></div>
+          <div class="confidence"><strong id="confidence">—</strong><span>信心分數</span></div>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <section class="panel emotion-panel">
+          <div class="panel-heading"><div><div class="panel-kicker">EMOTION SNAPSHOT</div><h2>情緒即時分析</h2></div><span class="mini-icon">◉</span></div>
+          <div class="emotion-grid">
+            <article class="emotion-card happy"><div class="emotion-top"><span class="emoji">😄</span><span class="emotion-tag">HAPPY</span></div><h3>開心</h3><div class="score"><strong id="happyScore">0%</strong></div><div class="bar"><i id="happyBar"></i></div></article>
+            <article class="emotion-card sad"><div class="emotion-top"><span class="emoji">😢</span><span class="emotion-tag">SAD</span></div><h3>難過</h3><div class="score"><strong id="sadScore">0%</strong></div><div class="bar"><i id="sadBar"></i></div></article>
+            <article class="emotion-card angry"><div class="emotion-top"><span class="emoji">😡</span><span class="emotion-tag">ANGRY</span></div><h3>生氣</h3><div class="score"><strong id="angryScore">0%</strong></div><div class="bar"><i id="angryBar"></i></div></article>
+            <article class="emotion-card tired"><div class="emotion-top"><span class="emoji">😴</span><span class="emotion-tag">TIRED</span></div><h3>疲憊</h3><div class="score"><strong id="tiredScore">0%</strong></div><div class="bar"><i id="tiredBar"></i></div></article>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-heading"><div><div class="panel-kicker">SESSION OVERVIEW</div><h2>情緒統計</h2></div><span class="chart-caption">本次工作階段</span></div>
+          <div class="chart-wrap"><canvas id="emotionChart"></canvas></div>
+          <div class="stats-row"><div><strong id="totalSamples">0</strong><span>分析次數</span></div><div><strong id="dominantEmotion">—</strong><span>主要情緒</span></div><div><strong id="elapsed">00:00</strong><span>執行時間</span></div></div>
+          <button class="reset-btn" id="resetBtn">↻ 重設統計</button>
+        </section>
+      </div>
+    </section>
+    <footer><span>EMOTION.AI</span><span>AI 輔助表情分析 · 僅供展示與學習</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

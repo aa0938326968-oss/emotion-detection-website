@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: emotion-detection-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.14
+      - key: EAR_THRESHOLD
+        value: 0.18
+      - key: TIRED_SECONDS
+        value: 1.2
